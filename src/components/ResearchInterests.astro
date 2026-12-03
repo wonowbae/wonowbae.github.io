@@ -1,0 +1,22 @@
+---
+import { profile } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section
+  id="research-interests"
+  title="Research Interests"
+>
+  <div class="flex flex-wrap gap-2">
+    {
+      profile.researchInterests.map((interest) => (
+        <span
+          class="rounded-md border border-border
+                 bg-surface px-3 py-1.5 text-sm"
+        >
+          {interest}
+        </span>
+      ))
+    }
+  </div>
+</Section>

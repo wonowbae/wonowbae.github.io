@@ -1,0 +1,27 @@
+---
+import { profile } from "../data/profile";
+
+const year = new Date().getFullYear();
+---
+
+<footer
+  class="flex flex-wrap items-center justify-between
+         gap-3 border-t border-border py-6
+         text-xs text-muted"
+>
+  <p>
+    &copy; {year} {profile.name}
+  </p>
+
+  <p>
+    Built with
+    <a
+      href="https://astro.build/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hover:text-foreground"
+    >
+      Astro
+    </a>
+  </p>
+</footer>

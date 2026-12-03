@@ -1,0 +1,41 @@
+---
+import { honors } from "../data/honors";
+import Section from "./Section.astro";
+---
+
+<Section id="honors" title="Honors & Awards">
+  <div class="space-y-6">
+    {
+      honors.map((honor) => (
+        <article class="space-y-2">
+          <div
+            class="flex flex-col gap-1
+                   sm:flex-row sm:justify-between sm:gap-6"
+          >
+            <div class="space-y-1">
+              <h3 class="font-semibold">
+                {honor.title}
+              </h3>
+
+              <p class="text-sm text-muted">
+                {honor.organization}
+              </p>
+            </div>
+
+            <p class="shrink-0 text-sm text-muted">
+              {honor.date}
+            </p>
+          </div>
+
+          {
+            honor.description && (
+              <p class="text-sm text-foreground/80">
+                {honor.description}
+              </p>
+            )
+          }
+        </article>
+      ))
+    }
+  </div>
+</Section>

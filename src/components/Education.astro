@@ -1,0 +1,44 @@
+---
+import { education } from "../data/education";
+import Section from "./Section.astro";
+---
+
+<Section id="education" title="Education">
+  <div class="space-y-6">
+    {
+      education.map((item) => (
+        <article>
+          <div
+            class="flex flex-col gap-1
+                   sm:flex-row sm:justify-between sm:gap-6"
+          >
+            <div class="space-y-1">
+              <h3 class="font-semibold leading-snug">
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-accent"
+                >
+                  {item.institution}
+                </a>
+              </h3>
+
+              <p class="text-sm text-muted">
+                {item.degree}
+              </p>
+
+              <p class="text-sm text-muted">
+                {item.department}
+              </p>
+            </div>
+
+            <p class="shrink-0 text-sm text-muted">
+              {item.period}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Section>
